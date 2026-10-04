@@ -11,6 +11,7 @@ import { TwitchClip } from '@/components/TwitchClip';
 import { getEventStatus, getActiveBonusOverride, iaeStillAheadThisYear, REFERRAL_URL } from '@/data/events';
 import { formatMonthDayUTC, formatRangeUTC } from '@/lib/format';
 import { DiscordCTA } from '@/components/DiscordCTA';
+import { HelpNights } from '@/components/HelpNights';
 
 const DEFENSECON_CLIP_ID = 'SneakyResourcefulStingrayBlargNaut-oB90qB92tLYAmJbF';
 
@@ -282,6 +283,8 @@ export default function HomePage() {
             </div>
           </section>
         )}
+
+        <HelpNights />
 
         {/* WHAT IS A FREE FLY */}
         <section className="container-narrow py-16 sm:py-20">
