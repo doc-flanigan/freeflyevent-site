@@ -1,16 +1,14 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { FREE_FLY_HISTORY, type FreeFlyEvent } from '@/data/events';
-import { formatRangeUTC } from '@/lib/format';
+import { FREE_FLY_HISTORY, eventDatesLabel, eventDurationDays, type FreeFlyEvent } from '@/data/events';
 
 type SortKey = 'start' | 'name' | 'duration';
 type Dir = 'asc' | 'desc';
 
+/** Sort key only: unpublished-date windows sort as 0 days. */
 function durationDays(ev: FreeFlyEvent): number {
-  return Math.round(
-    (new Date(ev.end).getTime() - new Date(ev.start).getTime()) / (1000 * 60 * 60 * 24),
-  );
+  return eventDurationDays(ev) ?? 0;
 }
 
 export function EventHistoryTable({ limit }: { limit?: number }) {
@@ -74,8 +72,10 @@ export function EventHistoryTable({ limit }: { limit?: number }) {
                 className="border-b border-white/5 transition-colors hover:bg-accent/5"
               >
                 <td className="px-4 py-3 font-semibold text-white">{ev.name}</td>
-                <td className="px-4 py-3 text-muted">{formatRangeUTC(ev.start, ev.end)}</td>
-                <td className="px-4 py-3 text-muted">{durationDays(ev)} days</td>
+                <td className="px-4 py-3 text-muted">{eventDatesLabel(ev)}</td>
+                <td className="px-4 py-3 text-muted">
+                  {ev.datesUnpublished ? 'Not published' : `${durationDays(ev)} days`}
+                </td>
                 <td className="px-4 py-3 text-muted">
                   {ev.freeFlyActive === false ? (
                     <span className="text-xs font-semibold uppercase tracking-wide text-muted/70">

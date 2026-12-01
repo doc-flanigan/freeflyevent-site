@@ -1,94 +1,54 @@
 import type { MetadataRoute } from 'next';
-import { FREE_FLY_HISTORY, getIae2956 } from '@/data/events';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://freeflyevent.com';
 
+/**
+ * Real last-modified date per page (the last commit that changed the page's
+ * content). Never use the build time: every deploy would claim every page
+ * changed, and search engines learn to ignore lastmod (Grok audit 2026-12-01).
+ * Bump a page's date in the same commit that changes its content.
+ * Pages whose status copy flips by ISR (banner, live/ended lines) keep their
+ * last content-edit date; the flip itself is not a content edit.
+ */
+const PAGE_DATES: Record<string, string> = {
+  '/': '2026-12-01',
+  '/is-star-citizen-free': '2026-12-01',
+  '/next-free-fly': '2026-12-01',
+  '/foundation-festival-2026': '2026-11-05',
+  '/free-fly-schedule': '2026-12-01',
+  '/free-ships-right-now': '2026-12-01',
+  '/iae-2956': '2026-11-28',
+  '/event-guide': '2026-11-02',
+  '/event-history': '2026-12-01',
+  '/glossary': '2026-11-05',
+  '/should-i-buy': '2026-11-06',
+};
+
+type Entry = {
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  priority: number;
+};
+
+const PAGES: Entry[] = [
+  { path: '/', changeFrequency: 'daily', priority: 1.0 },
+  { path: '/is-star-citizen-free', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/next-free-fly', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/foundation-festival-2026', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/free-fly-schedule', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/free-ships-right-now', changeFrequency: 'daily', priority: 0.9 },
+  { path: '/iae-2956', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/event-guide', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/event-history', changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/glossary', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/should-i-buy', changeFrequency: 'monthly', priority: 0.8 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Homepage is dynamic — event status, cancellation notices, and featured
-  // content change with every event. Always signal today's date.
-  const homepageModified = new Date();
-
-  // Event guide is static reference content. Use the date it was last
-  // substantively edited rather than pretending it changes daily.
-  const guideModified = new Date('2026-10-02');
-
-  // Event history reflects the most recent FREE_FLY_HISTORY entry's end date
-  // as a proxy for when the table last changed meaningfully.
-  const mostRecentEventDate = FREE_FLY_HISTORY[0]
-    ? new Date(FREE_FLY_HISTORY[0].start)
-    : new Date('2026-01-01');
-
-  return [
-    {
-      url: `${SITE_URL}/`,
-      lastModified: homepageModified,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/is-star-citizen-free`,
-      lastModified: new Date('2026-10-02'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/next-free-fly`,
-      lastModified: homepageModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/foundation-festival-2026`,
-      // CIG has said "more details coming soon" (referral reward terms,
-      // possible Free Fly) — treat as frequently-changing until settled.
-      lastModified: new Date('2026-07-26'),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/free-fly-schedule`,
-      lastModified: homepageModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/free-ships-right-now`,
-      lastModified: homepageModified,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/iae-2956`,
-      // Pre-announcement watch page — flips to confirmed when CIG posts the
-      // Comm-Link (expected ~November 2026). Once `iae-2026` exists the page
-      // content is live-status driven, so signal today's date.
-      lastModified: getIae2956() ? homepageModified : new Date('2026-09-29'),
-      changeFrequency: getIae2956() ? 'daily' : 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/event-guide`,
-      lastModified: guideModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/event-history`,
-      lastModified: mostRecentEventDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/glossary`,
-      lastModified: mostRecentEventDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/should-i-buy`,
-      lastModified: new Date('2026-05-17'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-  ];
+  return PAGES.map(({ path, changeFrequency, priority }) => ({
+    url: path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`,
+    lastModified: new Date(`${PAGE_DATES[path]}T00:00:00Z`),
+    changeFrequency,
+    priority,
+  }));
 }

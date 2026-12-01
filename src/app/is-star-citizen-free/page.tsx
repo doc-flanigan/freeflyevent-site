@@ -7,7 +7,7 @@ import { PageSources } from '@/components/PageSources';
 import { CTAButton } from '@/components/CTAButton';
 import { LightboxImage } from '@/components/LightboxImage';
 import { PageBackdrop } from '@/components/PageBackdrop';
-import { FREE_FLY_HISTORY, HUB_URL, REFERRAL_CODE, getEventStatus, getIae2956, type FreeFlyEvent } from '@/data/events';
+import { FREE_FLY_HISTORY, HUB_URL, REFERRAL_CODE, eventDatesLabel, getEventStatus, getIae2956, type FreeFlyEvent } from '@/data/events';
 import { formatRangeSpacedUTC, formatRangeUTC } from '@/lib/format';
 
 // Hourly ISR so the "next window" line in the description tracks IAE 2956
@@ -27,11 +27,13 @@ function nextWindowLine(now: Date = new Date()): string {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { ...baseMetadata, description: `Star Citizen is not free-to-play — but Free Fly events let anyone play free for a week or two. ${nextWindowLine()}` };
+  return { ...baseMetadata, description: `No. Star Citizen is a paid game, but Free Fly events let anyone play it free for a week or two. ${nextWindowLine()}` };
 }
 
 const baseMetadata: Metadata = {
-  title: 'Is Star Citizen Free? Yes, During Free Fly',
+  // Answer-first (Grok audit 2026-12-01: 843 impressions, 0 clicks in Nov).
+  // Absolute: the " — freeflyevent.com" suffix would push it past 60 chars.
+  title: { absolute: 'Is Star Citizen Free to Play? No, Except During Free Fly' },
   alternates: { canonical: '/is-star-citizen-free' },
   keywords: [
     'is star citizen free',
@@ -59,7 +61,7 @@ const baseMetadata: Metadata = {
 function recentWindows(limit: number, now: Date = new Date()): (FreeFlyEvent & { source: string })[] {
   return FREE_FLY_HISTORY.filter(
     (ev): ev is FreeFlyEvent & { source: string } =>
-      !!ev.source && ev.freeFlyActive !== false && new Date(ev.start) <= now,
+      !!ev.source && ev.freeFlyActive !== false && !ev.datesUnpublished && new Date(ev.start) <= now,
   ).slice(0, limit);
 }
 
@@ -89,7 +91,7 @@ function buildFaqs(now: Date = new Date()) {
   },
   {
     q: 'When can I play Star Citizen for free?',
-    a: `During official Free Fly events, which run several times a year for roughly two weeks each. The most reliable windows are the May flagship event (Invictus Launch Week, run as DefenseCon in 2026) and the Intergalactic Aerospace Expo (IAE) in November. Recent examples: ${examples}.${upcomingIae(now)}`,
+    a: `During official Free Fly events. Free Fly is event-based, not always on: CIG schedules windows several times a year, usually one to two weeks each. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November. Recent examples: ${examples}.${upcomingIae(now)}`,
   },
   {
     q: 'Do I need to buy anything during a Free Fly?',
@@ -136,14 +138,15 @@ export default function IsStarCitizenFreePage() {
           {/* TL;DR direct answer */}
           <div className="mt-8 rounded-2xl border border-accent/30 bg-accent/10 p-6 sm:p-8">
             <p className="text-lg text-white/90">
-              Star Citizen is <strong className="text-white">a paid game, not free-to-play</strong> —
+              <strong className="text-white">No.</strong> Star Citizen is{' '}
+              <strong className="text-white">a paid game, not free-to-play</strong> —
               playing year-round requires a one-time{' '}
               <strong className="text-white">Game Package</strong> purchase (RSI&apos;s First Flight Pack, $60 list, often on sale for $45, as of October 2026). But Cloud
               Imperium runs several official{' '}
               <Link href="/" className="text-accent underline-offset-2 hover:underline">Free Fly events</Link>{' '}
               each year, when <strong className="text-white">anyone can play the full game for
               free</strong> with nothing but a free RSI account — no purchase needed.
-              The most dependable annual window is the{' '}
+              In 2026 there were five, from Coramor in February to the{' '}
               <Link href="/iae-2956" className="text-accent underline-offset-2 hover:underline">
                 Intergalactic Aerospace Expo in November
               </Link>
@@ -155,25 +158,16 @@ export default function IsStarCitizenFreePage() {
             </p>
           </div>
 
-          <p className="mt-4 text-sm text-white/80">
-            {noFreeFlyNow && <>No Free Fly is running right now. </>}
-            Players who already own the game can still earn a free five-day ship
-            rental during RSI Discovery Month, which began October 9, 2026. A free
-            account does not qualify.{' '}
-            <a
-              href="https://starcitizenhelp.com/game-guides/rsi-discovery-month"
-              target="_blank"
-              rel="noopener"
-              className="text-accent underline-offset-2 hover:underline"
-            >
-              See the Discovery Month guide on Star Citizen Help
-            </a>
-            .
-          </p>
+          {noFreeFlyNow && (
+            <p className="mt-4 text-sm text-white/80">
+              No Free Fly is running right now. The banner at the top of this page
+              flips the moment CIG announces the next one.
+            </p>
+          )}
 
           <p className="mt-4 text-xs text-muted">
-            Page reviewed October 2, 2026 — pricing and Free Fly details below are
-            checked against official Cloud Imperium announcements.
+            Free Fly details reviewed December 1, 2026; pricing as of October 2026.
+            Both are checked against official Cloud Imperium announcements.
           </p>
 
           {/* Free-to-play vs Free Fly */}
@@ -246,10 +240,10 @@ export default function IsStarCitizenFreePage() {
             </h2>
             <p className="mt-4 text-muted">
               Free Fly events are official Cloud Imperium events, announced on the RSI
-              Comm-Link. They typically run about two weeks, and the two most reliable
-              windows each year are{' '}
-              <strong className="text-white">the May flagship event (Invictus Launch Week, run as DefenseCon in 2026)</strong>{' '}
-              and the <strong className="text-white">Intergalactic Aerospace Expo (IAE) in November</strong>.
+              Comm-Link. They typically run about two weeks. There is no fixed count
+              per year: 2026 had <strong className="text-white">five windows</strong>,
+              from Coramor in February to the{' '}
+              <strong className="text-white">Intergalactic Aerospace Expo (IAE) in November</strong>.
               Recent and upcoming Free Fly windows:
             </p>
             <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
@@ -265,7 +259,7 @@ export default function IsStarCitizenFreePage() {
                   {tableWindows(4).map((ev) => (
                     <tr key={ev.id} className="border-b border-white/5">
                       <td className="px-4 py-3 font-semibold text-white">{ev.name}</td>
-                      <td className="px-4 py-3 text-muted">{formatRangeSpacedUTC(ev.start, ev.end)}</td>
+                      <td className="px-4 py-3 text-muted">{eventDatesLabel(ev, true)}</td>
                       <td className="px-4 py-3">
                         <a
                           href={ev.source}

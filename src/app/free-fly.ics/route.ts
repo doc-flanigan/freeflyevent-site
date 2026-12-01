@@ -63,7 +63,10 @@ export function GET() {
   const now = new Date();
   const stamp = icsDate(now);
   const events = FREE_FLY_HISTORY.filter(
-    (ev) => ev.freeFlyActive !== false && new Date(ev.end).getTime() >= now.getTime() - LOOKBACK_MS,
+    (ev) =>
+      ev.freeFlyActive !== false &&
+      !ev.datesUnpublished && // no confirmed dates = no calendar entry
+      new Date(ev.end).getTime() >= now.getTime() - LOOKBACK_MS,
   );
 
   const lines = [

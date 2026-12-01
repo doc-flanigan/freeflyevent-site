@@ -7,7 +7,7 @@ import { PageSources } from '@/components/PageSources';
 import { CTAButton } from '@/components/CTAButton';
 import { LightboxImage } from '@/components/LightboxImage';
 import { PageBackdrop } from '@/components/PageBackdrop';
-import { FREE_FLY_HISTORY, getEventStatus, getIae2956, HUB_URL } from '@/data/events';
+import { FREE_FLY_HISTORY, eventDatesLabel, getEventStatus, getIae2956, HUB_URL } from '@/data/events';
 import { formatRangeUTC } from '@/lib/format';
 
 // Re-render hourly so "Live now" / "Ended" states flip without a redeploy.
@@ -43,7 +43,8 @@ function scheduleAnswer(now: Date = new Date()): string {
     .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
   const count = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][confirmed.length] ?? String(confirmed.length);
   const lines = confirmed.map((ev) => {
-    const range = formatRangeUTC(ev.start, ev.end);
+    const range = eventDatesLabel(ev);
+    if (ev.datesUnpublished) return `${ev.name} ran in ${range}`;
     if (now > new Date(ev.end)) return `${ev.name} ran ${range}`;
     if (now >= new Date(ev.start)) return `${ev.name} is live now (${range})`;
     return `${ev.name} is scheduled for ${range}`;
@@ -61,11 +62,11 @@ function scheduleAnswer(now: Date = new Date()): string {
 const staticFaqs = [
   {
     q: 'Is there a fixed Free Fly schedule?',
-    a: 'No. Cloud Imperium Games does not publish an annual calendar. Each Free Fly is announced through an official Comm-Link, usually one to two weeks before the event starts. What repeats is the pattern: a May flagship event, a mid-year Foundation Festival, and the IAE in November.',
+    a: 'No. Cloud Imperium Games does not publish an annual calendar. Each Free Fly is announced through an official Comm-Link, usually one to two weeks before the event starts. Free Fly is event-based, not always on: CIG runs scheduled windows several times a year. In 2026 there were five, from Coramor in February to IAE in November.',
   },
   {
     q: 'How often does Star Citizen have Free Fly events?',
-    a: 'Several times a year. The dependable anchors are the May flagship (Invictus in past years, DefenseCon in 2026), Foundation Festival in mid-year (it included a Free Fly in 2024, 2025, and 2026), and the Intergalactic Aerospace Expo every November since at least 2951 (2021).',
+    a: 'Several times a year. In 2026 CIG ran five windows: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. IAE has included a Free Fly every November since at least 2951 (2021).',
   },
   {
     q: 'How long does each Free Fly last?',
@@ -133,10 +134,10 @@ export default function FreeFlySchedulePage() {
               </>
             )}
             CIG does not publish a fixed annual calendar — each window is announced
-            by official Comm-Link, usually one to two weeks ahead. The repeating
-            pattern: a <strong className="text-white">May flagship event</strong>, a{' '}
-            <strong className="text-white">mid-year Foundation Festival</strong>, and
-            the <strong className="text-white">IAE in November</strong>. Between
+            by official Comm-Link, usually one to two weeks ahead. In 2026 there
+            were <strong className="text-white">five windows</strong>, from{' '}
+            <strong className="text-white">Coramor in February</strong> to the{' '}
+            <strong className="text-white">IAE in November</strong>. Between
             windows,{' '}
             <Link href="/is-star-citizen-free" className="text-accent underline-offset-2 hover:underline">
               is Star Citizen free to play?
@@ -167,10 +168,10 @@ export default function FreeFlySchedulePage() {
                 </thead>
                 <tbody>
                   {confirmed2026.map((ev) => {
-                    const s = rowStatus(ev.start, ev.end);
+                    const s = ev.datesUnpublished ? 'Ended' : rowStatus(ev.start, ev.end);
                     return (
                       <tr key={ev.id} className="border-b border-white/5 hover:bg-accent/5">
-                        <td className="px-4 py-3 text-accent">{formatRangeUTC(ev.start, ev.end)}</td>
+                        <td className="px-4 py-3 text-accent">{eventDatesLabel(ev)}</td>
                         <td className="px-4 py-3 font-semibold text-white">{ev.name}</td>
                         <td className="px-4 py-3">
                           {s === 'LIVE NOW' ? (
@@ -220,13 +221,14 @@ export default function FreeFlySchedulePage() {
               The pattern behind the schedule
             </h2>
             <p className="mt-4 text-muted">
-              Free Fly windows track CIG&apos;s recurring events. The May flagship
-              (Invictus Launch Week through 2025, DefenseCon in 2026) brings a
-              military-themed showcase. Foundation Festival lands mid-year and is
-              aimed squarely at new players. The Intergalactic Aerospace Expo in
-              November is the biggest of the three — historically 100+ ships
-              free to fly across rotating manufacturer days. If you can only make
-              one window a year, IAE is the one to plan around.
+              Free Fly windows ride on CIG&apos;s in-game events, and there is no
+              fixed count per year. 2026 had five: Coramor in February (no exact
+              dates published), Captains of Industry from April 9 to 20,
+              DefenseCon in May, Foundation Festival from July 29, and the
+              Intergalactic Aerospace Expo in November. IAE is the biggest:
+              historically 100+ ships free to fly across rotating manufacturer
+              days. If you can only make one window a year, IAE is the one to
+              plan around.
             </p>
             <LightboxImage
               src="/images/free-fly-community-fleet.webp"

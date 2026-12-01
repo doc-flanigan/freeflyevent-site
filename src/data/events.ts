@@ -8,6 +8,8 @@
  * Dates are ISO 8601 in UTC. CIG typically runs Free Flys ~10 days.
  */
 
+import { formatRangeSpacedUTC, formatRangeUTC } from '@/lib/format';
+
 export type BonusOverride = {
   /** Full sentence for body copy, e.g. "50,000 UEC + a Drake Dragonfly with Coalfire paint" */
   text: string;
@@ -30,6 +32,13 @@ export type FreeFlyEvent = {
   bonusOverride?: BonusOverride; // limited-time signup bonus on top of standard 50k UEC
   notes?: string;
   source?: string; // canonical announcement URL (optional)
+  /**
+   * true = CIG confirmed the Free Fly but published no exact dates. `start`
+   * and `end` then only place the event in its month for sorting; they are
+   * never shown, counted as free days, or put in the calendar feed.
+   * Render dates with `eventDatesLabel()`.
+   */
+  datesUnpublished?: boolean;
 };
 
 /**
@@ -89,6 +98,25 @@ export const FREE_FLY_HISTORY: FreeFlyEvent[] = [
     },
     notes: 'Drake-hosted DefenseCon 2956 (May 14-27). Free Fly initially cancelled ~May 14 due to server performance issues — first cancellation in SC history — then reinstated May 18 and active through May 27. Drake Ironclad Assault made its Flight Ready debut. Referral bonus: Drake Dragonfly with Coalfire paint. Schedule comm-link: 21129; farewell: 21166.',
     source: 'https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About',
+  },
+  {
+    id: 'captains-of-industry-2026',
+    name: 'Captains of Industry 2026',
+    start: '2026-04-09T00:00:00Z',
+    end: '2026-04-20T23:59:00Z',
+    ships: [],
+    notes: 'Captains of Industry 2026 (Apr 9 – 20), an industry-themed event launched alongside the MISC Hull B. Comm-link 21053: "From April 9 to 20, play Star Citizen for free". No start or end times published, so the window is set to whole UTC days. The comm-link names no Free Fly ship list.',
+    source: 'https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026',
+  },
+  {
+    id: 'coramor-2026',
+    name: 'Coramor 2956',
+    start: '2026-02-01T00:00:00Z',
+    end: '2026-02-28T23:59:00Z',
+    datesUnpublished: true,
+    ships: [],
+    notes: 'Coramor 2956 (February 2026). Comm-link 20975 ("Your February in the \'Verse") calls it "this year\'s first Free Fly event", free "for a limited time". It gives no exact Free Fly dates, so none are shown. Comm-link 21008 is the separate Coramor referral bonus (to Feb 23, 2026, 20:00 UTC) and does not mention free access.',
+    source: 'https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse',
   },
   {
     id: 'iae-2025',
@@ -211,8 +239,24 @@ export function getEventStatus(now: Date = new Date()): EventStatus {
     state: 'INACTIVE',
     nextLikely: iaeStillAheadThisYear(now)
       ? 'No Free Fly is announced yet — the next expected window is the Intergalactic Aerospace Expo (IAE) in late November, which has had a Free Fly every year since 2021.'
-      : 'Next Free Fly TBD — historically a May flagship event (Invictus / DefenseCon) and IAE (November).',
+      : 'Next Free Fly not announced yet. CIG runs several a year — five in 2026, from February to November.',
   };
+}
+
+/** Display dates for an event: the UTC range, or the month when CIG published none. */
+export function eventDatesLabel(ev: FreeFlyEvent, spaced = false): string {
+  if (ev.datesUnpublished) {
+    const d = new Date(ev.start);
+    const month = d.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+    return `${month} ${d.getUTCFullYear()} (exact dates not published)`;
+  }
+  return spaced ? formatRangeSpacedUTC(ev.start, ev.end) : formatRangeUTC(ev.start, ev.end);
+}
+
+/** Free-play days in a window, or null when CIG published no dates. */
+export function eventDurationDays(ev: FreeFlyEvent): number | null {
+  if (ev.datesUnpublished) return null;
+  return Math.round((new Date(ev.end).getTime() - new Date(ev.start).getTime()) / (1000 * 60 * 60 * 24));
 }
 
 /** How long after a Free Fly ends the "played during the Free Fly?" block stays up. */
