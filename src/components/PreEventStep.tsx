@@ -1,5 +1,6 @@
 import { CTAButton } from './CTAButton';
 import { CopyCodeButton } from './CopyCodeButton';
+import { VerifiedCodeLine } from './VerifiedCodeLine';
 import { REFERRAL_CODE } from '@/data/events';
 import { ctaLabel, type EventState } from '@/lib/cta-label';
 
@@ -43,6 +44,7 @@ export function PreEventStep({
         <code data-ref-code className="font-mono text-lg font-bold text-gold">{REFERRAL_CODE}</code>
         <CopyCodeButton location={copyLocation} size="sm" />
       </div>
+      <VerifiedCodeLine className="mt-2" />
       <div className="mt-4">
         <CTAButton trackingLabel={trackingLabel} trackImpression className="w-full sm:w-auto">
           {ctaLabel('preStep', state)}

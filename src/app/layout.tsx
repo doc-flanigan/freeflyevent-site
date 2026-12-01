@@ -3,6 +3,8 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import OutboundLinkTracker from '@/components/OutboundLinkTracker';
 import { StickyCTABar } from '@/components/StickyCTABar';
+import { VerifiedDateProvider } from '@/components/VerifiedDateProvider';
+import { getReferralVerified } from '@/lib/referral-verified';
 import { Inter, Orbitron, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -101,7 +103,8 @@ const SITE_SCHEMA = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const verified = await getReferralVerified();
   return (
     <html
       lang="en"
@@ -115,7 +118,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "try{(function(){if(sessionStorage.getItem('lref'))return;var v,qs=new URLSearchParams(location.search),u=qs.get('utm_source')||qs.get('ref');if(u){v='param:'+u;var uc=qs.get('utm_content');if(uc){v+='~'+uc.slice(0,60);}}else if(document.referrer){var rh=document.referrer.split('://')[1]||document.referrer;rh=rh.split('/')[0];if(rh.indexOf('www.')===0){rh=rh.slice(4);}var lh=location.host;if(lh.indexOf('www.')===0){lh=lh.slice(4);}v=(rh&&rh!==lh)?document.referrer.slice(0,300):'direct';}else{v='direct';}sessionStorage.setItem('lref',v);})();}catch(e){}",
           }}
         />
-        {children}
+        <VerifiedDateProvider display={verified.display}>
+          {children}
+        </VerifiedDateProvider>
         <StickyCTABar />
         <Analytics />
         <SpeedInsights />
