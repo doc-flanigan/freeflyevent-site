@@ -78,7 +78,7 @@ const STATIC_FAQS = [
   },
   {
     q: 'Can I fly a ship for free without a Free Fly event?',
-    a: 'Only if you already own a game package. During RSI Discovery Month, an in-game event that began with Alpha 4.10.2 on October 9, 2026, completing the in-game contract "RSI Discovery Month: Rental Offer" gives five days of free rental access to the Constellation Mk V Centaurus and the Skylark. It is not a Free Fly, so a free account does not qualify.'
+    a: 'Not right now. Outside Free Fly events, free ship access needs a game package. The last in-game rental offer, during RSI Discovery Month, ended on October 20, 2026, according to the official Discovery Month FAQ from CIG.'
   },
   {
     q: 'Which events unlock the most ships?',
@@ -88,8 +88,9 @@ const STATIC_FAQS = [
 
 export default function FreeShipsRightNowPage() {
   const status = getEventStatus();
+  // Only windows with a published ship list belong in "what they unlocked".
   const recentPast = FREE_FLY_HISTORY.filter(
-    (ev) => new Date(ev.end).getTime() < Date.now()
+    (ev) => new Date(ev.end).getTime() < Date.now() && ev.ships.length > 0
   ).slice(0, 4);
 
   // The live-answer FAQ derives from the event calendar so the FAQPage
@@ -173,37 +174,6 @@ export default function FreeShipsRightNowPage() {
               </div>
             </>
           )}
-
-          {/* Discovery Month rental callout — NOT a Free Fly; kept out of FREE_FLY_HISTORY on purpose */}
-          <aside
-            aria-labelledby="discovery-month-rental"
-            className="mt-10 rounded-2xl border border-white/15 bg-blackMid/60 p-6 sm:p-8"
-          >
-            <p className="text-xs uppercase tracking-[0.18em] text-accent">
-              Not a Free Fly — for players who already own the game
-            </p>
-            <h2 id="discovery-month-rental" className="heading-display mt-3 text-xl sm:text-2xl">
-              Free five-day ship rental during RSI Discovery Month
-            </h2>
-            <p className="mt-3 text-white/85">
-              RSI Discovery Month is an in-game event that began with Alpha 4.10.2 on
-              October 9, 2026. Any player who owns a game package can complete the
-              in-game contract &ldquo;RSI Discovery Month: Rental Offer&rdquo; to get
-              five days of free rental access to the Constellation Mk V Centaurus (a
-              new large multi-crew ship) and the Skylark. A free account does not
-              qualify, because this is not a Free Fly.
-            </p>
-            <p className="mt-3 text-sm text-muted">
-              <a
-                href="https://starcitizenhelp.com/game-guides/rsi-discovery-month"
-                target="_blank"
-                rel="noopener"
-                className="text-accent underline-offset-2 hover:underline"
-              >
-                How to get the rental, step by step, on Star Citizen Help →
-              </a>
-            </p>
-          </aside>
 
           {/* What free means */}
           <section className="mt-14">

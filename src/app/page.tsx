@@ -125,12 +125,12 @@ export async function generateMetadata(): Promise<Metadata> {
   // INACTIVE / default state — between events.
   // Bing serves the homepage for "is star citizen free" and "when is the star
   // citizen free to play event" (Oct 2026 BWT pull: 0.4% and 0% CTR), so the
-  // snippet answers both questions outright.
-  const iaeAhead = iaeStillAheadThisYear();
-  const title = `Star Citizen Free Fly: When You Can Play Free (Next: ${iaeAhead ? 'IAE, Nov' : 'May'})`;
-  const description = `Is Star Citizen free? Only during Free Fly events — a week or two of free play. Next expected: ${
-    iaeAhead ? 'IAE, late November' : 'a May flagship event, then IAE in November'
-  }. Live status + 50,000 UEC bonus.`;
+  // snippet answers both questions outright. The title must stay true between
+  // events, so it never names a month CIG has not announced (Grok audit
+  // 2026-12-01: "Next: May" was wrong — 2026 had five windows, Feb to Nov).
+  const title = 'Star Citizen Free Fly: Play Free (Next: Not Announced)';
+  const description =
+    'Is Star Citizen free? Only during Free Fly events, a week or two each. CIG ran five in 2026, February to November. The next is not announced yet.';
   return {
     title,
     description,
@@ -336,11 +336,18 @@ export default function HomePage() {
                 in.
               </p>
               <p>
-                The two main events are <strong className="text-accent">Invictus
-                Launch Week</strong> in May (a Navy fleet showcase) and the{' '}
-                <strong className="text-accent">Intergalactic Aerospace Expo
-                (IAE)</strong> in November (the largest ship show of the year,
-                with 100+ ships rotating through the free roster).
+                Free Fly is event-based, not always on. In 2026 CIG ran five
+                windows: <strong className="text-accent">Coramor</strong> in
+                February, <strong className="text-accent">Captains of
+                Industry</strong> in April, <strong className="text-accent">DefenseCon</strong>{' '}
+                in May, <strong className="text-accent">Foundation Festival</strong>{' '}
+                from late July, and the <strong className="text-accent">Intergalactic
+                Aerospace Expo (IAE)</strong> in November. Each one is announced
+                in an official Comm-Link shortly before it starts.{' '}
+                <Link href="/next-free-fly" className="text-accent underline-offset-2 hover:underline">
+                  When is the next Star Citizen Free Fly?
+                </Link>{' '}
+                That page tracks the answer.
               </p>
               <p>
                 Free Fly is the moment to try Star Citizen. If you bounce off,
@@ -475,7 +482,7 @@ export default function HomePage() {
                 name: 'What is a Star Citizen Free Fly event?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'A Star Citizen Free Fly event is a limited-time period — typically 10 days — when Cloud Imperium Games opens Star Citizen to everyone at no cost. No purchase is required: you create a free RSI account, download the launcher, and play. Free Fly events run roughly twice a year: Invictus Launch Week (or DefenseCon) in May and the Intergalactic Aerospace Expo (IAE) in November.',
+                  text: 'A Star Citizen Free Fly event is a limited-time period — typically 10 days — when Cloud Imperium Games opens Star Citizen to everyone at no cost. No purchase is required: you create a free RSI account, download the launcher, and play. Free Fly is event-based, not always on: in 2026 CIG ran five windows (Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November).',
                 },
               },
               {
@@ -499,7 +506,7 @@ export default function HomePage() {
                 name: 'When is the next Star Citizen Free Fly event?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Star Citizen Free Fly events follow a predictable annual pattern: a military-themed event (Invictus Launch Week or DefenseCon) in May, and the Intergalactic Aerospace Expo (IAE) in November. Check the freeflyevent.com homepage for the current event status, countdown timer, and announced dates.',
+                  text: 'Free Fly windows are scheduled several times a year and announced in an official Comm-Link shortly before they start. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November. Check the freeflyevent.com homepage for the current event status, countdown timer, and announced dates.',
                 },
               },
               {

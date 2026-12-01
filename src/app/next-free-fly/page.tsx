@@ -8,7 +8,7 @@ import { PageSources } from '@/components/PageSources';
 import { CTAButton } from '@/components/CTAButton';
 import { LightboxImage } from '@/components/LightboxImage';
 import { PageBackdrop } from '@/components/PageBackdrop';
-import { FREE_FLY_HISTORY, getEventStatus, getIae2956, HUB_URL, type EventStatus } from '@/data/events';
+import { FREE_FLY_HISTORY, eventDatesLabel, getEventStatus, getIae2956, HUB_URL, type EventStatus } from '@/data/events';
 import { formatDateLong, formatMonthDayUTC, formatRangeUTC } from '@/lib/format';
 
 // Re-render hourly so the live status and FAQ flip without a redeploy.
@@ -26,6 +26,7 @@ function nextWindow(now: Date = new Date()) {
   if (status.state === 'ACTIVE') {
     const ends = formatMonthDayUTC(status.endsAt);
     return {
+      title: 'When Is the Next Star Citizen Free Fly? Live Now',
       meta: `${status.event.name} Free Fly is live now, through ${ends}. Live status, official sources, and how to be ready.`,
       og: `${status.event.name} Free Fly is live now — ends ${ends}.`,
       sentence: `${status.event.name} is live now, through ${ends}.`,
@@ -35,20 +36,25 @@ function nextWindow(now: Date = new Date()) {
     const ev = status.state === 'UPCOMING' ? status.event : iae!;
     const range = formatRangeUTC(ev.start, ev.end);
     return {
+      title: `When Is the Next Star Citizen Free Fly? ${range}`,
       meta: `When is the next Star Citizen Free Fly? ${ev.name} is confirmed for ${range}. Live status, official sources, and how to be ready.`,
       og: `${ev.name} Free Fly is confirmed for ${range}.`,
       sentence: `The next realistic window is ${ev.name} (${range}).`,
     };
   }
   if (iae && iaeEnded) {
-    const range = formatRangeUTC(iae.start, iae.end);
+    // Answer-first (Grok audit 2026-12-01: 847 impressions, 0 clicks in Nov).
+    const last = FREE_FLY_HISTORY.find((ev) => !ev.datesUnpublished && new Date(ev.end) < now) ?? iae;
+    const range = formatRangeUTC(last.start, last.end);
     return {
-      meta: `When is the next Star Citizen Free Fly? IAE 2956 ran ${range}; next window TBD. Live status, official sources, and how to be ready.`,
-      og: `IAE 2956 ran ${range} — the next Free Fly window is TBD.`,
-      sentence: 'IAE 2956 has ended, so the next realistic window is the May flagship event, which CIG has not announced yet.',
+      title: 'When Is the Next Star Citizen Free Fly? Not Announced Yet',
+      meta: `Not announced yet. The last Star Citizen Free Fly was ${last.name}, ${range}. CIG runs several a year (five in 2026). Live status and official sources.`,
+      og: `The next Star Citizen Free Fly is not announced yet. The last was ${last.name}, ${range}.`,
+      sentence: 'CIG has not announced the next Free Fly yet.',
     };
   }
   return {
+    title: 'When Is the Next Star Citizen Free Fly?',
     meta: 'When is the next Star Citizen Free Fly? Live status, the yearly pattern (IAE in late November), official sources, and how to be ready.',
     og: 'Live Free Fly status plus the yearly pattern — IAE in late November is the most dependable window.',
     sentence: 'The next realistic window is IAE in late November.',
@@ -56,9 +62,10 @@ function nextWindow(now: Date = new Date()) {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { meta, og } = nextWindow();
+  const { title, meta, og } = nextWindow();
   return {
-    title: 'When Is the Next Star Citizen Free Fly?',
+    // Absolute: the answer-first titles are long enough without the suffix.
+    title: { absolute: title },
     description: meta,
     alternates: { canonical: '/next-free-fly' },
     keywords: [
@@ -104,7 +111,7 @@ function iae2956Ended(now: Date = new Date()): boolean {
 // FAQs 1 and 3 depend on whether an event is live or announced, so they are
 // built from the event calendar and never go stale after an event ends.
 function buildFaqs(status: EventStatus, now: Date = new Date()) {
-  const lastEnded = FREE_FLY_HISTORY.find((ev) => new Date(ev.end) < now);
+  const lastEnded = FREE_FLY_HISTORY.find((ev) => !ev.datesUnpublished && new Date(ev.end) < now);
   const lastEndedLine = lastEnded
     ? `The most recent Free Fly was ${lastEnded.name} (${formatRangeUTC(lastEnded.start, lastEnded.end)}).`
     : '';
@@ -113,7 +120,7 @@ function buildFaqs(status: EventStatus, now: Date = new Date()) {
   let nowAnswer: string;
   if (status.state === 'ACTIVE' || status.state === 'CANCELLED_FREE_FLY') {
     const afterIt = status.event.id.startsWith('iae-')
-      ? 'After it ends, CIG has not announced the next one — historically the next window is a May flagship event (Invictus Launch Week, or DefenseCon in 2026).'
+      ? 'After it ends, CIG has not announced the next one. Free Fly windows come several times a year (five in 2026, from February to November).'
       : 'After it ends, the most dependable window is the Intergalactic Aerospace Expo (IAE) in late November, which has run a November Free Fly every year since at least 2951 (2021).';
     nextAnswer = `${status.event.name} is running now (${formatRangeUTC(status.event.start, status.event.end)}). ${afterIt}`;
     nowAnswer = `Yes — ${status.event.name} runs ${formatRangeUTC(status.event.start, status.event.end)}. The status banner at the top of every page on this site shows the live countdown.`;
@@ -121,7 +128,7 @@ function buildFaqs(status: EventStatus, now: Date = new Date()) {
     nextAnswer = `The next announced Free Fly is ${status.event.name}, ${formatRangeUTC(status.event.start, status.event.end)}. The countdown is live in the banner at the top of this page.`;
     nowAnswer = `Not yet — ${status.event.name} is announced for ${formatRangeUTC(status.event.start, status.event.end)}. The banner at the top of this page counts down to the start. ${lastEndedLine}`.trim();
   } else if (iae2956Ended(now)) {
-    nextAnswer = `CIG has not announced the next one yet. ${lastEndedLine} Historically the next window is a May flagship event — Invictus Launch Week in past years, DefenseCon in 2026. Check the live banner at the top of this page — it updates the moment CIG posts an official Comm-Link.`;
+    nextAnswer = `CIG has not announced the next one yet. ${lastEndedLine} Free Fly is event-based: in 2026 CIG ran five windows, from Coramor in February to IAE in November. Check the live banner at the top of this page — it updates the moment CIG posts an official Comm-Link.`;
     nowAnswer = `Not at the moment. ${lastEndedLine} The status banner at the top of every page on this site flips to a live countdown as soon as CIG announces the next event.`;
   } else {
     nextAnswer = `CIG has not announced the next one yet. ${lastEndedLine} The most dependable next window is the Intergalactic Aerospace Expo (IAE) in late November, which has run a November Free Fly every year since at least 2951 (2021) — IAE 2955 ran November 20 – December 3, 2025. Check the live banner at the top of this page — it updates the moment CIG posts an official Comm-Link.`;
@@ -132,7 +139,7 @@ function buildFaqs(status: EventStatus, now: Date = new Date()) {
     { q: 'When is the next Star Citizen Free Fly in 2026?', a: nextAnswer },
     {
       q: 'How often does Star Citizen do Free Fly events?',
-      a: 'Typically a few times a year. The most dependable is the Intergalactic Aerospace Expo (IAE) each November. There is usually also a free-to-play flagship event in May — Invictus Launch Week in past years, replaced by DefenseCon in 2026 — plus a mid-year Foundation Festival and occasional extras around patches.',
+      a: 'Several times a year, on a schedule CIG sets event by event. In 2026 there were five windows: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. IAE has had a Free Fly every November since at least 2951 (2021).',
     },
     { q: 'Is there a Free Fly happening right now?', a: nowAnswer },
     {
@@ -171,7 +178,7 @@ function SourceLink({ href, children }: { href: string; children: ReactNode }) {
 export default function NextFreeFlyPage() {
   const status = getEventStatus();
   const faqs = buildFaqs(status);
-  const lastEnded = FREE_FLY_HISTORY.find((ev) => new Date(ev.end) < new Date());
+  const lastEnded = FREE_FLY_HISTORY.find((ev) => !ev.datesUnpublished && new Date(ev.end) < new Date());
   const recent = FREE_FLY_HISTORY.slice(0, 6);
   const iae2956 = getIae2956();
 
@@ -191,7 +198,7 @@ export default function NextFreeFlyPage() {
   } else {
     headline = 'No Free Fly is scheduled at this moment';
     detail = iae2956Ended()
-      ? 'CIG has not announced the next event. Based on the yearly pattern, the strongest candidate is the May flagship event (Invictus Launch Week in past years, DefenseCon in 2026). The banner above updates the instant a new event is announced.'
+      ? 'CIG has not announced the next event. Free Fly windows come several times a year (five in 2026, from February to November). The banner above updates the instant a new event is announced.'
       : 'CIG has not announced the next event. Based on the yearly pattern, the strongest candidate is the Intergalactic Aerospace Expo (IAE) in late November. The banner above updates the instant a new event is announced.';
   }
 
@@ -224,9 +231,9 @@ export default function NextFreeFlyPage() {
             )}
             {iae2956Ended() ? (
               <>
-                {' '}Historically the next window is a{' '}
-                <strong className="text-white">May flagship event</strong> —
-                Invictus Launch Week in past years, DefenseCon in 2026.
+                {' '}CIG runs Free Fly windows several times a year. In 2026
+                there were <strong className="text-white">five</strong>, from
+                Coramor in February to IAE in November.
               </>
             ) : (
               <>
@@ -247,23 +254,6 @@ export default function NextFreeFlyPage() {
             <h2 className="heading-display mt-2 text-xl text-white">{headline}</h2>
             <p className="mt-3 text-white/85">{detail}</p>
           </div>
-          {(status.state === 'INACTIVE' || status.state === 'UPCOMING') && (
-            <p className="mt-4 text-sm text-white/80">
-              No Free Fly is running right now. Players who already own the game can
-              earn a free five-day ship rental during RSI Discovery Month, which
-              began October 9, 2026. A free account does not qualify.{' '}
-              <a
-                href="https://starcitizenhelp.com/game-guides/rsi-discovery-month"
-                target="_blank"
-                rel="noopener"
-                className="text-accent underline-offset-2 hover:underline"
-              >
-                See the Discovery Month guide on Star Citizen Help
-              </a>
-              .
-            </p>
-          )}
-
           {/* Expected windows — pattern, not announcement */}
           <section className="mt-14">
             <h2 className="heading-display text-2xl sm:text-3xl">
@@ -375,9 +365,8 @@ export default function NextFreeFlyPage() {
               What happened in May 2026
             </h2>
             <p className="mt-4 text-muted">
-              The most recent free-to-play event was{' '}
               <SourceLink href={SOURCES.defenseConAbout}>DefenseCon 2956</SourceLink>{' '}
-              (May 14–27, 2026), which was free to play and offered 48-hour ship
+              (May 14–27, 2026) was free to play and offered 48-hour ship
               rentals across the{' '}
               <SourceLink href={SOURCES.defenseConSchedule}>
                 full manufacturer lineup
@@ -401,8 +390,8 @@ export default function NextFreeFlyPage() {
               Recent Free Fly events
             </h2>
             <p className="mt-4 text-muted">
-              The cadence is visible in the record — a May flagship and a
-              November IAE, year after year:
+              The most recent windows, newest first, each from an official
+              Comm-Link:
             </p>
             <LightboxImage
               src="/images/free-fly-community-fleet.webp"
@@ -426,8 +415,8 @@ export default function NextFreeFlyPage() {
                   {recent.map((ev) => (
                     <tr key={ev.id} className="border-b border-white/5 hover:bg-accent/5">
                       <td className="px-4 py-3 font-semibold text-white">{ev.name}</td>
-                      <td className="px-4 py-3 text-accent">{formatRangeUTC(ev.start, ev.end)}</td>
-                      <td className="px-4 py-3 text-muted">{ev.ships[0] ?? '—'}</td>
+                      <td className="px-4 py-3 text-accent">{eventDatesLabel(ev)}</td>
+                      <td className="px-4 py-3 text-muted">{ev.ships[0] ?? 'Free Fly (no ship list published)'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,0 +1,36 @@
+name: ci
+
+# Build check on pull requests only. No schedule, no pushes, no writes
+# (Grok audit 2026-12-01, item 5; Doc's GitHub account-safety rules).
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://freeflyevent.com
+        # --ignore-scripts skips the postbuild IndexNow ping. Its guard only
+        # skips non-production *Vercel* builds, so on GitHub Actions it would
+        # ping Bing on every PR.
+        run: npm run build --ignore-scripts

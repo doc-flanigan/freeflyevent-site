@@ -44,10 +44,10 @@ export function GET() {
 - [When Is the Next Free Fly?](https://freeflyevent.com/next-free-fly): The 2026 Free Fly schedule, countdown, and how to predict the next event window.
 - [Foundation Festival 2026](https://freeflyevent.com/foundation-festival-2026): The Free Fly ran July 29 – August 10, 2026 with five ships — plus the Argo ATLS / Career Kit referral bonus terms and Twitch Drops.
 - [Free Fly Schedule 2026](https://freeflyevent.com/free-fly-schedule): Every confirmed and expected Free Fly window in 2026, with the yearly pattern explained.
-- [Free Ships Right Now](https://freeflyevent.com/free-ships-right-now): The live list of ships anyone can fly free during the current event window, plus a note on the Discovery Month rental.
+- [Free Ships Right Now](https://freeflyevent.com/free-ships-right-now): The live list of ships anyone can fly free during the current event window, plus what recent events unlocked.
 ${iaeLine()}
 - [Free Fly Event Guide](https://freeflyevent.com/event-guide): What to do first during a Free Fly — a step-by-step guide for new players.
-- [Free Fly Event History](https://freeflyevent.com/event-history): A record of past Star Citizen Free Fly events and their dates.
+- [Free Fly Event History](https://freeflyevent.com/event-history): A record of past Star Citizen Free Fly events and their dates, 2022–2026, including Coramor and Captains of Industry 2026.
 - [Glossary](https://freeflyevent.com/glossary): Plain-English definitions of Free Fly and Star Citizen terms for newcomers.
 - [Should I Buy Star Citizen?](https://freeflyevent.com/should-i-buy): An honest look at whether Star Citizen is worth buying after trying it for free.
 
@@ -58,8 +58,9 @@ ${iaeLine()}
 - New players who sign up with a referral code receive a 50,000 UEC in-game credit bonus.
 - Referral code: STAR-GCQJ-N6NC. Enter it at signup (it cannot be added after about 24 hours) for the 50,000 UEC new-player bonus. Enlist link: https://robertsspaceindustries.com/enlist?referral=STAR-GCQJ-N6NC
 - Free Fly events are scheduled and run by Cloud Imperium Games; specific dates, included ships, and content vary by event and can change or be cancelled.
+- Free Fly access is event-based, not always on. CIG runs scheduled windows several times a year. In 2026 there were five: Coramor in February (comm-link 20975; no exact dates published), Captains of Industry April 9–20 (comm-link 21053), DefenseCon May 14–27 (comm-link 21147), Foundation Festival July 29 – August 10 (comm-link 21211) and IAE November 13–27 (comm-link 21389). Outside an event, playing requires a Game Package. The next Free Fly is not announced until CIG posts an official Comm-Link.
 - CIG will not hold a CitizenCon event in 2026 in any form (in-person, digital, or Direct), so there is no October Free Fly to wait for. ${iaeFact()}
-- RSI Discovery Month (an in-game event that began with Alpha 4.10.2 on October 9, 2026) is not a Free Fly and needs a game package. Completing the in-game contract "RSI Discovery Month: Rental Offer" gives five days of free rental access to the Constellation Mk V Centaurus and the Skylark. Guide: https://starcitizenhelp.com/game-guides/rsi-discovery-month
+- RSI Discovery Month, an in-game event (not a Free Fly) that began with Alpha 4.10.2 on October 9, 2026, ended on October 20, 2026 (official FAQ, comm-link 21350). Its free ship-rental offer is no longer available.
 
 ## Related
 

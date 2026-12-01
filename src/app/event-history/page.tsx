@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { PageSources } from '@/components/PageSources';
 import { EventHistoryTable } from '@/components/EventHistoryTable';
 import { PageBackdrop } from '@/components/PageBackdrop';
-import { FREE_FLY_HISTORY } from '@/data/events';
+import { FREE_FLY_HISTORY, eventDurationDays } from '@/data/events';
 
 // Hourly ISR: the server-rendered EventStatusBanner must flip when an event
 // starts or ends, not only on deploy.
@@ -15,7 +15,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: 'Every Star Citizen Free Fly, 2022–2026',
   description:
-    'Every Star Citizen Free Fly with exact dates, 2022–2026: Invictus, DefenseCon, Foundation Festival, and IAE — each sourced from an official RSI Comm-Link.',
+    'Every Star Citizen Free Fly, 2022–2026: Coramor, Captains of Industry, Invictus, DefenseCon, Foundation Festival and IAE, each sourced to an official RSI Comm-Link.',
   alternates: { canonical: '/event-history' },
   openGraph: {
     type: 'article',
@@ -42,17 +42,16 @@ export default function EventHistoryPage() {
     .filter(
       (ev) =>
         ev.freeFlyActive !== false &&
+        !ev.datesUnpublished &&
         new Date(ev.end).getTime() < Date.now(),
     )
     .sort((a, b) => new Date(b.end).getTime() - new Date(a.end).getTime())[0];
 
-  const totalDays = FREE_FLY_HISTORY.reduce((sum, ev) => {
-    const days = Math.round(
-      (new Date(ev.end).getTime() - new Date(ev.start).getTime()) /
-        (1000 * 60 * 60 * 24),
-    );
-    return sum + days;
-  }, 0);
+  // Windows with unpublished dates (Coramor 2956) add no days.
+  const totalDays = FREE_FLY_HISTORY.reduce(
+    (sum, ev) => sum + (eventDurationDays(ev) ?? 0),
+    0,
+  );
 
   return (
     <>
@@ -75,10 +74,11 @@ export default function EventHistoryPage() {
               </p>
             )}
             <p className="mt-5 text-lg text-white/90">
-              Star Citizen runs several Free Fly events per year, and the two
-              reliable anchors are the May military expo (Invictus Launch Week,
-              hosted as DefenseCon in 2026) and the Intergalactic Aerospace
-              Expo (IAE) in November.
+              Free Fly is event-based, not always on. CIG schedules windows
+              several times a year. In 2026 there were five: Coramor in
+              February, Captains of Industry in April, DefenseCon in May,
+              Foundation Festival from late July, and the Intergalactic
+              Aerospace Expo (IAE) in November.
             </p>
             <p className="mt-4 text-muted">
               A typical Free Fly lasts 10&ndash;14 days, and no purchase is
@@ -101,7 +101,7 @@ export default function EventHistoryPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             <Stat label="Events tracked" value={FREE_FLY_HISTORY.length.toString()} />
             <Stat label="Total free play days" value={`${totalDays}+`} />
-            <Stat label="Annual cadence" value="2+ / year" />
+            <Stat label="Windows in 2026" value="5" />
           </div>
         </section>
 
