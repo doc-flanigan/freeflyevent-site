@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { HUB_URL, REFERRAL_CODE } from '@/data/events';
+import { VerifiedCodeLine } from './VerifiedCodeLine';
 import { CopyCodeButton } from './CopyCodeButton';
 
 export function Footer() {
@@ -66,6 +67,7 @@ export function Footer() {
             <div className="mt-1 text-xs text-muted">
               Use at signup for 50,000 UEC bonus.
             </div>
+            <VerifiedCodeLine className="mt-1" />
           </div>
           <Link
             href={HUB_URL}
