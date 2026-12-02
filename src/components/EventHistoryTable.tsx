@@ -6,6 +6,12 @@ import { FREE_FLY_HISTORY, eventDatesLabel, eventDurationDays, type FreeFlyEvent
 type SortKey = 'start' | 'name' | 'duration';
 type Dir = 'asc' | 'desc';
 
+/** "Comm-Link 21389" from an RSI transmission URL, so every row shows its number. */
+function commLinkLabel(url: string): string {
+  const id = url.match(/\/transmission\/(\d+)/)?.[1];
+  return id ? `Comm-Link ${id}` : 'RSI Comm-Link';
+}
+
 /** Sort key only: unpublished-date windows sort as 0 days. */
 function durationDays(ev: FreeFlyEvent): number {
   return eventDurationDays(ev) ?? 0;
@@ -95,7 +101,7 @@ export function EventHistoryTable({ limit }: { limit?: number }) {
                       rel="noopener noreferrer"
                       className="whitespace-nowrap text-accent transition-colors hover:text-white"
                     >
-                      RSI Comm-Link ↗
+                      {commLinkLabel(ev.source)} ↗
                     </a>
                   ) : (
                     <span className="text-muted">—</span>

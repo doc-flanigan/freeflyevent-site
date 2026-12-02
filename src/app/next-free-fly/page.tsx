@@ -8,7 +8,7 @@ import { PageSources } from '@/components/PageSources';
 import { CTAButton } from '@/components/CTAButton';
 import { LightboxImage } from '@/components/LightboxImage';
 import { PageBackdrop } from '@/components/PageBackdrop';
-import { FREE_FLY_HISTORY, eventDatesLabel, getEventStatus, getIae2956, HUB_URL, type EventStatus } from '@/data/events';
+import { FREE_FLY_HISTORY, FREE_FLY_STATUS_CHECKED, eventDatesLabel, getEventStatus, getIae2956, HUB_URL, type EventStatus } from '@/data/events';
 import { formatDateLong, formatMonthDayUTC, formatRangeUTC } from '@/lib/format';
 
 // Re-render hourly so the live status and FAQ flip without a redeploy.
@@ -136,7 +136,7 @@ function buildFaqs(status: EventStatus, now: Date = new Date()) {
   }
 
   return [
-    { q: 'When is the next Star Citizen Free Fly in 2026?', a: nextAnswer },
+    { q: 'When is the next Star Citizen Free Fly?', a: nextAnswer },
     {
       q: 'How often does Star Citizen do Free Fly events?',
       a: 'Several times a year, on a schedule CIG sets event by event. In 2026 there were five windows: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. IAE has had a Free Fly every November since at least 2951 (2021).',
@@ -147,8 +147,9 @@ function buildFaqs(status: EventStatus, now: Date = new Date()) {
       a: 'Usually one to two weeks. Recent examples: IAE 2955 (November 20 – December 3, 2025), DefenseCon 2956 (May 14–27, 2026), and Foundation Festival 2026 (July 29 – August 10, 2026).',
     },
     {
-      q: 'Will CitizenCon 2026 have a Free Fly?',
-      a: `No — CIG has said it will not hold a CitizenCon in 2026 in any form (in-person, digital, or Direct), so there is no October Free Fly to wait for. For comparison, CitizenCon Direct 2955 (October 11, 2025) was a free digital-only stream with no Free Fly attached either. ${nextWindow(now).sentence}`,
+      // Ledger: citizencon-2026-not-held. Past tense now that October 2026 is over.
+      q: 'Did CitizenCon 2026 have a Free Fly?',
+      a: `No — CIG said it would not hold a CitizenCon in 2026 in any form (in-person, digital, or Direct), so there was no October Free Fly. For comparison, CitizenCon Direct 2955 (October 11, 2025) was a free digital-only stream with no Free Fly attached either. ${nextWindow(now).sentence}`,
     },
     {
       q: 'How do I get notified about the next Free Fly?',
@@ -202,6 +203,20 @@ export default function NextFreeFlyPage() {
       : 'CIG has not announced the next event. Based on the yearly pattern, the strongest candidate is the Intergalactic Aerospace Expo (IAE) in late November. The banner above updates the instant a new event is announced.';
   }
 
+  // Short answer to "Is Star Citizen free to play right now?" — the full
+  // answer lives on /is-star-citizen-free; this block only links to it.
+  let freeNow: string;
+  if (status.state === 'ACTIVE') {
+    freeNow = `Yes. ${status.event.name} is a Free Fly running now, through ${formatMonthDayUTC(status.endsAt)}. Anyone with a free RSI account can play until it ends.`;
+  } else if (status.state === 'CANCELLED_FREE_FLY') {
+    freeNow = `No. CIG cancelled free access for ${status.event.name}, so playing needs a Game Package.`;
+  } else if (status.state === 'UPCOMING') {
+    freeNow = `Not yet. ${status.event.name} is announced for ${formatRangeUTC(status.event.start, status.event.end)}. Until it starts, playing needs a Game Package.`;
+  } else {
+    freeNow = 'No. No Free Fly is running and CIG has not announced the next one. Outside a Free Fly, a free RSI account is not enough to play: you need a Game Package.';
+  }
+  const statusChecked = formatDateLong(new Date(`${FREE_FLY_STATUS_CHECKED}T12:00:00Z`));
+
   return (
     <>
       <EventStatusBanner variant="bar" />
@@ -216,6 +231,25 @@ export default function NextFreeFlyPage() {
           <h1 className="heading-display mt-4 text-[clamp(2rem,5vw,3.25rem)]">
             When Is the Next Star Citizen Free Fly?
           </h1>
+
+          {/* AI-answer block: short, status-driven, links to the full page. */}
+          <section
+            aria-labelledby="free-now-heading"
+            className="mt-6 rounded-xl border border-white/10 bg-blackMid/60 p-5"
+          >
+            <h2 id="free-now-heading" className="font-semibold text-white">
+              Is Star Citizen free to play right now?
+            </h2>
+            <p className="mt-2 text-white/85">{freeNow}</p>
+            <p className="mt-2 text-sm text-muted">
+              Status checked against official RSI Comm-Links on{' '}
+              <time dateTime={FREE_FLY_STATUS_CHECKED}>{statusChecked}</time>. Full
+              answer, including what is free and what isn&apos;t:{' '}
+              <Link href="/is-star-citizen-free" className="text-accent underline-offset-2 hover:underline">
+                Is Star Citizen free to play?
+              </Link>
+            </p>
+          </section>
 
           {/* GEO answer — quotable. The pattern-watch copy only renders while no
               event is live or announced; otherwise the live status box leads. */}

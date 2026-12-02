@@ -195,6 +195,14 @@ export const FREE_FLY_HISTORY: FreeFlyEvent[] = [
   },
 ];
 
+/**
+ * ISO date someone last checked the Free Fly status against official RSI
+ * Comm-Links (every 2026 row confirmed against its comm-link on this date).
+ * Shown as "Status checked" on /next-free-fly. Bump it only after a real check;
+ * never set it from the render time.
+ */
+export const FREE_FLY_STATUS_CHECKED = '2026-12-02';
+
 export type EventStatus =
   | { state: 'ACTIVE'; event: FreeFlyEvent; endsAt: Date }
   | { state: 'CANCELLED_FREE_FLY'; event: FreeFlyEvent; endsAt: Date }
