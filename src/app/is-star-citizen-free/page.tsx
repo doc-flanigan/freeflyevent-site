@@ -103,7 +103,7 @@ function buildFaqs(now: Date = new Date()) {
   },
   {
     q: 'Is Star Citizen free on Steam?',
-    a: 'Star Citizen is not on Steam. It is only available through the official Roberts Space Industries site (robertsspaceindustries.com). There is no Star Citizen page on Steam, so a listing claiming to sell Star Citizen there is not from Cloud Imperium Games (CIG), the developer. Squadron 42, the separate single-player game, does have an official Steam page you can wishlist (planned release Q2 2027): iheldtheline.com/steam.',
+    a: 'Star Citizen is not on Steam. It is only available through the official Roberts Space Industries site (robertsspaceindustries.com). There is no Star Citizen page on Steam, so a listing claiming to sell Star Citizen there is not from Cloud Imperium Games (CIG), the developer. Squadron 42, the separate single-player game, does have an official Steam page you can wishlist (release date June 30, 2027): iheldtheline.com/steam.',
   },
   {
     q: 'Will Star Citizen ever be free-to-play?',
@@ -310,7 +310,7 @@ export default function IsStarCitizenFreePage() {
             </ul>
             <p className="mt-4 text-sm text-muted">
               Squadron 42, the separate single-player game, does have an official Steam page you
-              can wishlist (planned release Q2 2027).{' '}
+              can wishlist (release date June 30, 2027).{' '}
               <a
                 href="https://iheldtheline.com/steam"
                 className="text-accent underline"

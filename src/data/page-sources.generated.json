@@ -373,7 +373,8 @@
         "claim": "Claiming the 50,000 UEC enlistment bonus requires no purchase — creating the free RSI account with a referral code is enough; the bonus stays on the account permanently.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/en/referral-program"
+          "https://robertsspaceindustries.com/en/referral-program",
+          "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ"
         ]
       },
       {
@@ -403,7 +404,7 @@
       },
       {
         "id": "sq42-steam-page-wishlist",
-        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release of Q2 2027, Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
+        "claim": "Squadron 42 has an official Steam store page (app 4045720, published by Roberts Space Industries, developed by Cloud Imperium Games) that went live on October 10, 2026; it can be wishlisted but not bought, lists a planned release date of June 30, 2027 (it showed Q2 2027 until December 16, 2026), Windows only, and notes support for linking a Roberts Space Industries account to a Steam account.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/en/comm-link/transmission/21374-This-Week-In-Star-Citizen",
