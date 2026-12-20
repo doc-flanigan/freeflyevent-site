@@ -14,9 +14,11 @@ import { formatRangeUTC } from '@/lib/format';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Star Citizen Free Fly Schedule 2026',
+  // Yearless title/H1 so the page carries into 2027; the 2026 table stays
+  // labeled as 2026 below.
+  title: 'Star Citizen Free Fly Schedule & Dates',
   description:
-    'The full Star Citizen Free Fly schedule for 2026: confirmed event dates, whether one is live right now, and when the next free-to-play window is expected.',
+    'The Star Citizen Free Fly schedule: every confirmed 2026 window with dates, whether one is live right now, and how CIG announces the next one.',
   alternates: { canonical: '/free-fly-schedule' },
   keywords: [
     'star citizen free fly schedule',
@@ -29,9 +31,9 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'freeflyevent.com',
     images: ['/images/og-image.png'],
-    title: 'Star Citizen Free Fly Schedule 2026',
+    title: 'Star Citizen Free Fly Schedule & Dates',
     description:
-      'Every confirmed and expected Star Citizen Free Fly window in 2026, kept current from official RSI Comm-Links.',
+      'Every confirmed Star Citizen Free Fly window, kept current from official RSI Comm-Links.',
   },
 };
 
@@ -117,7 +119,7 @@ export default function FreeFlySchedulePage() {
 
           <span className="eyebrow">Free Fly schedule</span>
           <h1 className="heading-display mt-4 text-[clamp(2rem,5vw,3.25rem)]">
-            Star Citizen Free Fly Schedule 2026
+            Star Citizen Free Fly Schedule
           </h1>
 
           {/* GEO answer — derived from the event calendar, updates via ISR */}
@@ -150,13 +152,14 @@ export default function FreeFlySchedulePage() {
             alt="UEE Navy capital ships seen from a fighter cockpit during an Invictus Launch Week fleet flyby"
             width={1400}
             height={586}
+            priority
             containerClassName="mt-8 rounded-xl border border-white/10"
             className="h-auto w-full rounded-xl"
           />
 
           {/* 2026 calendar table */}
           <section className="mt-14">
-            <h2 className="heading-display text-2xl sm:text-3xl">The 2026 windows</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl">The five 2026 windows</h2>
             <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
               <table className="w-full text-left text-sm">
                 <thead>

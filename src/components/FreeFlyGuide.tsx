@@ -46,7 +46,8 @@ const STEPS: Step[] = [
 export function FreeFlyGuide({ state }: { state: EventState }) {
   return (
     <>
-      <PreEventStep state={state} />
+      {/* Sits under a section h2 on the homepage, so h3 keeps that outline. */}
+      <PreEventStep state={state} headingLevel="h3" />
       <ol className="grid gap-4 sm:grid-cols-2">
         {STEPS.map((step, i) => (
           <li

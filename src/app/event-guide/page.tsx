@@ -31,6 +31,28 @@ export const metadata: Metadata = {
   },
 };
 
+// 54 words. Shown under the intro and reused as FAQ 1 so the two never drift.
+const SHORT_ANSWER =
+  "To join a Star Citizen Free Fly, create a free RSI account and enter a referral code at signup for 50,000 UEC. Then install the RSI Launcher and log in while a Free Fly window is open. The event ships are free to fly, and you don't need a Game Package until the event ends.";
+
+// Every answer restates copy that is visible on this page (short answer,
+// gold pre-step box, steps 01, 02 and 07), rendered in the FAQ section below.
+const FAQS = [
+  { q: 'How do I join a Star Citizen Free Fly?', a: SHORT_ANSWER },
+  {
+    q: 'Do I need to buy Star Citizen to play during a Free Fly?',
+    a: 'No. During a Free Fly window anyone with a free RSI account can play, and several ships are unlocked for everyone. If you want to keep playing after the event, pick up a Game Package before the window closes.',
+  },
+  {
+    q: 'How big is the Star Citizen download?',
+    a: "The game client is about a 100 GB download, and RSI's minimum spec asks for 150 GB free on an SSD. Start the download early and log in an hour or two before the event opens, because the launcher queues on day one.",
+  },
+  {
+    q: 'Can I add a referral code after I sign up?',
+    a: 'Only for about 24 hours after signup. Enter the code on the signup form so the 50,000 UEC lands in your account when you log in.',
+  },
+];
+
 type StepImage = {
   src: string;
   alt: string;
@@ -229,13 +251,20 @@ export default function EventGuidePage() {
           <div className="mx-auto max-w-3xl">
             <span className="eyebrow">Beginner&apos;s Guide</span>
             <h1 className="heading-display mt-4 text-[clamp(2rem,5vw,3.25rem)]">
-              Your First Free Fly
+              Your First Star Citizen Free Fly
             </h1>
             <p className="mt-5 text-lg text-muted">
               A complete, no-jargon walkthrough for first-time Star Citizen
               players. Start with the gold box below, then follow the steps in
               order — each step assumes you finished the previous one.
             </p>
+            {/* Quotable answer (AEO). Same text as FAQ 1 in the JSON-LD below. */}
+            <div className="mt-6 rounded-xl border border-accent/30 bg-accent/5 p-5">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                Short answer
+              </span>
+              <p className="mt-2 text-white/90">{SHORT_ANSWER}</p>
+            </div>
           </div>
         </section>
 
@@ -244,6 +273,7 @@ export default function EventGuidePage() {
             state={status.state}
             copyLocation="event-guide-pre-step"
             trackingLabel="event-guide-pre-step"
+            headingLevel="h2"
           />
           <figure className="mb-8 max-w-xl">
             <LightboxImage
@@ -319,6 +349,7 @@ export default function EventGuidePage() {
                               alt={g.alt}
                               width={g.width}
                               height={g.height}
+                              sizes="(min-width: 640px) 200px, 50vw"
                               containerClassName="block aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10"
                               className="h-full w-full object-cover"
                             />
@@ -339,6 +370,20 @@ export default function EventGuidePage() {
               </>
             ))}
           </ol>
+        </section>
+
+        <section className="container-narrow pb-20" aria-labelledby="event-guide-faq-heading">
+          <h2 id="event-guide-faq-heading" className="heading-display text-2xl sm:text-3xl">
+            Free Fly questions
+          </h2>
+          <div className="mt-6 space-y-4">
+            {FAQS.map(({ q, a }) => (
+              <div key={q} className="rounded-xl border border-white/10 bg-blackMid/60 p-5">
+                <h3 className="font-semibold text-white">{q}</h3>
+                <p className="mt-2 text-sm text-muted">{a}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="container-narrow pb-24">
@@ -395,6 +440,21 @@ export default function EventGuidePage() {
             author: { '@type': 'Person', name: 'Doc_Flanigan' },
             publisher: { '@type': 'Organization', name: 'freeflyevent.com', url: 'https://freeflyevent.com' },
             mainEntityOfPage: 'https://freeflyevent.com/event-guide',
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: FAQS.map(({ q, a }) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
           }),
         }}
       />

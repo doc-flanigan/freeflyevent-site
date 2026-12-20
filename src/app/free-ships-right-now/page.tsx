@@ -14,10 +14,25 @@ import { formatRangeUTC } from '@/lib/format';
 // without a redeploy.
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+// Status-aware so the snippet never claims a live event when none is running.
+// Both descriptions stay <= 155 characters.
+export async function generateMetadata(): Promise<Metadata> {
+  const live = getEventStatus().state === 'ACTIVE';
+  const description = live
+    ? 'The ships you can fly free in Star Citizen right now, straight from the current Free Fly event — plus what past events unlocked and how to fly them.'
+    : 'No Star Citizen ships are free right now. Free ships unlock only during Free Fly events — see what past events unlocked and how to fly them.';
+  const ogDescription = live
+    ? 'The live list of ships you can fly free during the current Star Citizen Free Fly event.'
+    : 'No ships are free right now — they unlock only during Star Citizen Free Fly events. Here is what past events unlocked.';
+  return {
+    ...STATIC_METADATA,
+    description,
+    openGraph: { ...STATIC_METADATA.openGraph, description: ogDescription },
+  };
+}
+
+const STATIC_METADATA = {
   title: 'Which Star Citizen Ships Are Free Right Now?',
-  description:
-    'The ships you can fly free in Star Citizen right now, straight from the current Free Fly event — plus what past events unlocked and how to fly them.',
   alternates: { canonical: '/free-ships-right-now' },
   keywords: [
     'star citizen free ships',
@@ -31,10 +46,8 @@ export const metadata: Metadata = {
     siteName: 'freeflyevent.com',
     images: ['/images/og-image.png'],
     title: 'What Ships Are Free in Star Citizen Right Now?',
-    description:
-      'The live list of ships you can fly free during the current Star Citizen Free Fly event.',
   },
-};
+} satisfies Metadata;
 
 /** In-game screenshots for ships we have shots of (own library). */
 const SHIP_IMAGES: Record<string, { src: string; alt: string; width: number; height: number }> = {
@@ -98,7 +111,7 @@ export default function FreeShipsRightNowPage() {
   const liveAnswer =
     status.state === 'ACTIVE'
       ? `${status.event.ships.length} ships are free to fly during ${status.event.name} (${formatRangeUTC(status.event.start, status.event.end)}): ${status.event.ships.join(', ')}. No purchase is required — create a free RSI account and download the game.`
-      : 'None at this moment — ships are only free during Free Fly event windows, and no event is live right now. The status banner on this site and the 2026 schedule page show when the next window opens.';
+      : 'None at this moment — ships are only free during Free Fly event windows, and no event is live right now. The status banner on this site and the Free Fly schedule page update as soon as CIG announces the next window.';
   const faqs = [
     { q: 'What ships are free in Star Citizen right now?', a: liveAnswer },
     ...STATIC_FAQS,
@@ -161,9 +174,9 @@ export default function FreeShipsRightNowPage() {
                 live at this moment. The banner above flips the instant one is
                 announced, and the{' '}
                 <Link href="/free-fly-schedule" className="text-accent underline-offset-2 hover:underline">
-                  2026 schedule
+                  Free Fly schedule
                 </Link>{' '}
-                shows the next expected window.
+                lists past windows and updates as soon as CIG announces the next one.
               </p>
               <div className="mt-8 rounded-2xl border border-dashed border-white/20 bg-blackMid/60 p-6 sm:p-8">
                 <p className="text-sm text-white/85">
@@ -251,7 +264,7 @@ export default function FreeShipsRightNowPage() {
             <p className="text-muted">Related</p>
             <div className="mt-4 flex flex-wrap justify-center gap-4">
               <Link href="/free-fly-schedule" className="btn-secondary">
-                2026 Free Fly schedule →
+                Free Fly schedule →
               </Link>
               <Link href="/event-guide" className="btn-secondary">
                 Your first Free Fly guide →
