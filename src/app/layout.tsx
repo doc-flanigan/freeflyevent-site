@@ -32,7 +32,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://freeflyevent.com';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Star Citizen Free Fly 2026 — Play Free, No Purchase',
+    default: 'Star Citizen Free Fly — Play Free, No Purchase',
     template: '%s — freeflyevent.com',
   },
   description:
@@ -45,10 +45,6 @@ export const metadata: Metadata = {
     'Star Citizen referral bonus',
     'STAR-GCQJ-N6NC',
     'Star Citizen free fly 2026',
-    'DefenseCon 2026 free fly',
-    'DefenseCon free fly back on',
-    'Star Citizen DefenseCon 2956',
-    'Star Citizen free fly reinstated',
   ],
   authors: [{ name: 'Doc_Flanigan' }],
   openGraph: {

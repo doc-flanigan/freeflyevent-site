@@ -56,14 +56,16 @@ export function PageSources({ route }: { route: string }) {
           {claims.map((c) => (
             <li key={c.id} className="rounded-xl border border-white/10 bg-blackMid/60 p-4">
               <p className="text-sm text-white">{c.claim}</p>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {/* WCAG 2.5.8: each link is a >=24 px tall target with >=8 px gaps,
+                  so neighbouring targets never overlap on touch screens. */}
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
                 {c.sources.map((url) => (
                   <a
                     key={url}
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs text-accent hover:underline"
+                    className="inline-flex min-h-[24px] items-center py-1 font-mono text-xs text-accent hover:underline"
                   >
                     {sourceLabel(url)} ↗
                   </a>

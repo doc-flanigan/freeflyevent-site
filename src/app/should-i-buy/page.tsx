@@ -13,7 +13,7 @@ import { HUB_URL, REFERRAL_CODE } from '@/data/events';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Should I Buy Star Citizen? An Honest Answer (2026)',
+  title: 'Should I Buy Star Citizen? Honest Answer',
   description:
     'Try Star Citizen free during a Free Fly event before you buy: an honest breakdown of the pros, cons, alpha state, prices, and who it\'s really for.',
   alternates: { canonical: '/should-i-buy' },

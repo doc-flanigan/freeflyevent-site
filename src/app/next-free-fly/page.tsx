@@ -14,6 +14,18 @@ import { formatDateLong, formatMonthDayUTC, formatRangeUTC } from '@/lib/format'
 // Re-render hourly so the live status and FAQ flip without a redeploy.
 export const revalidate = 3600;
 
+/** Google truncates meta descriptions past ~155 characters. */
+const META_MAX = 155;
+
+/** Core answer plus an optional tail; the tail is dropped if it won't fit. */
+function fitMeta(core: string, tail: string): string {
+  const full = `${core} ${tail}`;
+  if (full.length <= META_MAX) return full;
+  if (core.length <= META_MAX) return core;
+  // Hard guard for an unusually long event name: cut at a word boundary.
+  return `${core.slice(0, META_MAX - 1).replace(/\s+\S*$/, '')}…`;
+}
+
 /**
  * The "next window" wording, derived from the event calendar so it follows
  * IAE 2956 through unannounced -> announced -> live -> ended.
@@ -27,7 +39,10 @@ function nextWindow(now: Date = new Date()) {
     const ends = formatMonthDayUTC(status.endsAt);
     return {
       title: 'When Is the Next Star Citizen Free Fly? Live Now',
-      meta: `${status.event.name} Free Fly is live now, through ${ends}. Live status, official sources, and how to be ready.`,
+      meta: fitMeta(
+        `${status.event.name} Free Fly is live now, through ${ends}.`,
+        'Live status, official sources, and how to be ready.'
+      ),
       og: `${status.event.name} Free Fly is live now — ends ${ends}.`,
       sentence: `${status.event.name} is live now, through ${ends}.`,
     };
@@ -37,7 +52,10 @@ function nextWindow(now: Date = new Date()) {
     const range = formatRangeUTC(ev.start, ev.end);
     return {
       title: `When Is the Next Star Citizen Free Fly? ${range}`,
-      meta: `When is the next Star Citizen Free Fly? ${ev.name} is confirmed for ${range}. Live status, official sources, and how to be ready.`,
+      meta: fitMeta(
+        `The next Star Citizen Free Fly is ${ev.name}, confirmed for ${range}.`,
+        'Live status, official sources, and how to be ready.'
+      ),
       og: `${ev.name} Free Fly is confirmed for ${range}.`,
       sentence: `The next realistic window is ${ev.name} (${range}).`,
     };
@@ -48,7 +66,10 @@ function nextWindow(now: Date = new Date()) {
     const range = formatRangeUTC(last.start, last.end);
     return {
       title: 'When Is the Next Star Citizen Free Fly? Not Announced Yet',
-      meta: `Not announced yet. The last Star Citizen Free Fly was ${last.name}, ${range}. CIG runs several a year (five in 2026). Live status and official sources.`,
+      meta: fitMeta(
+        `Not announced yet. The last Star Citizen Free Fly was ${last.name}, ${range}.`,
+        'Live status and official sources.'
+      ),
       og: `The next Star Citizen Free Fly is not announced yet. The last was ${last.name}, ${range}.`,
       sentence: 'CIG has not announced the next Free Fly yet.',
     };

@@ -11,9 +11,24 @@ type Props = {
   height: number;
   className?: string;
   containerClassName?: string;
+  /** Set on the page's lead (LCP) image only: preloads it and skips lazy loading. */
+  priority?: boolean;
+  /** Rendered width hint for the srcset. Content columns top out near 768 px. */
+  sizes?: string;
 };
 
-export function LightboxImage({ src, alt, width, height, className = '', containerClassName = '' }: Props) {
+const DEFAULT_SIZES = '(max-width: 768px) 100vw, 768px';
+
+export function LightboxImage({
+  src,
+  alt,
+  width,
+  height,
+  className = '',
+  containerClassName = '',
+  priority = false,
+  sizes = DEFAULT_SIZES,
+}: Props) {
   const [open, setOpen] = useState(false);
 
   const close = useCallback(() => setOpen(false), []);
@@ -41,6 +56,8 @@ export function LightboxImage({ src, alt, width, height, className = '', contain
           alt={alt}
           width={width}
           height={height}
+          priority={priority}
+          sizes={sizes}
           className={`rounded-lg transition-opacity group-hover:opacity-90 ${className}`}
         />
         {/* Zoom hint */}

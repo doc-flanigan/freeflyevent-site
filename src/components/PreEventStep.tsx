@@ -19,11 +19,16 @@ export function PreEventStep({
   state,
   copyLocation = 'guide-pre-step',
   trackingLabel = 'guide-pre-step',
+  headingLevel = 'h2',
 }: {
   state: EventState;
   copyLocation?: string;
   trackingLabel?: string;
+  /** Pick the level that follows the page outline (no skipped levels).
+   *  Visual styling is the same either way. */
+  headingLevel?: 'h2' | 'h3';
 }) {
+  const Heading = headingLevel;
   return (
     <aside
       aria-labelledby="pre-step-heading"
@@ -32,9 +37,9 @@ export function PreEventStep({
       <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-gold">
         Do this before the Free Fly
       </span>
-      <h3 id="pre-step-heading" className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
+      <Heading id="pre-step-heading" className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
         Lock in your 50,000 UEC bonus first
-      </h3>
+      </Heading>
       <p className="mt-2 max-w-2xl text-sm text-white/80">{PRE_STEP_BODY}</p>
       <p className="mt-2 max-w-2xl text-sm text-white/80">
         <strong className="font-semibold text-white">Then confirm it posted:</strong>{' '}

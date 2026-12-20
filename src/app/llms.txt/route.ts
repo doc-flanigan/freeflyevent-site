@@ -39,11 +39,11 @@ export function GET() {
 
 ## Pages
 
-- [Star Citizen Free Fly 2026](https://freeflyevent.com/): Current Free Fly status, event dates, what's included, and the 50,000 UEC referral bonus.
+- [Star Citizen Free Fly](https://freeflyevent.com/): Current Free Fly status, event dates, what's included, and the 50,000 UEC referral bonus.
 - [Is Star Citizen Free?](https://freeflyevent.com/is-star-citizen-free): How Free Fly differs from free-to-play, and exactly what you can play for free.
-- [When Is the Next Free Fly?](https://freeflyevent.com/next-free-fly): The 2026 Free Fly schedule, countdown, and how to predict the next event window.
+- [When Is the Next Free Fly?](https://freeflyevent.com/next-free-fly): Live status of the next Free Fly, the most recent window, and how CIG announces new ones.
 - [Foundation Festival 2026](https://freeflyevent.com/foundation-festival-2026): The Free Fly ran July 29 – August 10, 2026 with five ships — plus the Argo ATLS / Career Kit referral bonus terms and Twitch Drops.
-- [Free Fly Schedule 2026](https://freeflyevent.com/free-fly-schedule): Every confirmed and expected Free Fly window in 2026, with the yearly pattern explained.
+- [Free Fly Schedule](https://freeflyevent.com/free-fly-schedule): Every confirmed Free Fly window with dates (the five 2026 windows so far), updated when CIG announces the next one.
 - [Free Ships Right Now](https://freeflyevent.com/free-ships-right-now): The live list of ships anyone can fly free during the current event window, plus what recent events unlocked.
 ${iaeLine()}
 - [Free Fly Event Guide](https://freeflyevent.com/event-guide): What to do first during a Free Fly — a step-by-step guide for new players.

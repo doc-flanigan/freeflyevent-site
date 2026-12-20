@@ -201,7 +201,9 @@ export const FREE_FLY_HISTORY: FreeFlyEvent[] = [
  * Shown as "Status checked" on /next-free-fly. Bump it only after a real check;
  * never set it from the render time.
  */
-export const FREE_FLY_STATUS_CHECKED = '2026-12-02';
+// 2026-12-19: all 36 RSI Comm-Links after 21389 (IAE 2956) read live
+// (rendered pages, 21391–21500); none announces a new Free Fly.
+export const FREE_FLY_STATUS_CHECKED = '2026-12-19';
 
 export type EventStatus =
   | { state: 'ACTIVE'; event: FreeFlyEvent; endsAt: Date }
