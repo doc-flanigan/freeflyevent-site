@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: 'Is Star Citizen fully released or still in early access?',
-    a: 'Star Citizen is in Alpha (the Alpha 4.x era as of 2026). It is not fully released and does not have a confirmed full-release date. The game is actively playable and receives regular updates, but it is incomplete software with known bugs and missing systems. Squadron 42, the single-player campaign, is in late development and also not yet released.',
+    a: 'Star Citizen is still in Alpha. It is not fully released and does not have a confirmed full-release date. The game is actively playable and receives regular updates, but it is incomplete software with known bugs and missing systems. Squadron 42, the single-player campaign, is in late development and also not yet released.',
   },
   {
     q: 'Do I lose my ships and progress if there is a wipe?',
