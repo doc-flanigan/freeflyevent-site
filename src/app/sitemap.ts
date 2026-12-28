@@ -15,7 +15,7 @@ const PAGE_DATES: Record<string, string> = {
   '/is-star-citizen-free': '2026-12-01',
   '/next-free-fly': '2026-12-28',
   '/foundation-festival-2026': '2026-11-05',
-  '/free-fly-schedule': '2026-12-01',
+  '/free-fly-schedule': '2026-12-28',
   '/free-ships-right-now': '2026-12-01',
   '/iae-2956': '2026-11-28',
   '/event-guide': '2026-12-28',
