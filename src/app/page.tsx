@@ -343,11 +343,15 @@ export default function HomePage() {
                 in May, <strong className="text-accent">Foundation Festival</strong>{' '}
                 from late July, and the <strong className="text-accent">Intergalactic
                 Aerospace Expo (IAE)</strong> in November. Each one is announced
-                in an official Comm-Link shortly before it starts.{' '}
-                <Link href="/next-free-fly" className="text-accent underline-offset-2 hover:underline">
-                  When is the next Star Citizen Free Fly?
+                in an official Comm-Link shortly before it starts. The{' '}
+                <Link href="/free-fly-schedule" className="text-accent underline-offset-2 hover:underline">
+                  Free Fly schedule
                 </Link>{' '}
-                That page tracks the answer.
+                lists all five. Still asking &ldquo;
+                <Link href="/next-free-fly" className="text-accent underline-offset-2 hover:underline">
+                  when is the next Free Fly
+                </Link>
+                ?&rdquo; That page tracks the answer.
               </p>
               <p>
                 Free Fly is the moment to try Star Citizen. If you bounce off,
