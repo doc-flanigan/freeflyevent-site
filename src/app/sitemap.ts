@@ -11,15 +11,15 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://freeflyevent.com';
  * last content-edit date; the flip itself is not a content edit.
  */
 const PAGE_DATES: Record<string, string> = {
-  '/': '2026-12-01',
+  '/': '2026-12-28',
   '/is-star-citizen-free': '2026-12-01',
-  '/next-free-fly': '2026-12-01',
+  '/next-free-fly': '2026-12-28',
   '/foundation-festival-2026': '2026-11-05',
   '/free-fly-schedule': '2026-12-01',
   '/free-ships-right-now': '2026-12-01',
   '/iae-2956': '2026-11-28',
-  '/event-guide': '2026-11-02',
-  '/event-history': '2026-12-01',
+  '/event-guide': '2026-12-28',
+  '/event-history': '2026-12-28',
   '/glossary': '2026-11-05',
   '/should-i-buy': '2026-11-06',
 };

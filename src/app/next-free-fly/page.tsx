@@ -312,11 +312,11 @@ export default function NextFreeFlyPage() {
           {/* Expected windows — pattern, not announcement */}
           <section className="mt-14">
             <h2 className="heading-display text-2xl sm:text-3xl">
-              What to expect for the rest of 2026
+              What to expect next
             </h2>
             <p className="mt-4 text-muted">
               {iae2956 && iae2956Ended()
-                ? 'IAE 2956 has ended, and CIG has not announced any further Free Fly for 2026.'
+                ? 'IAE 2956 has ended, and CIG has not announced the next Free Fly.'
                 : iae2956
                 ? 'IAE 2956 is officially confirmed — details below. Beyond it, CIG has not announced any further Free Fly for 2026.'
                 : 'CIG has not announced any further Free Fly for 2026. The IAE expectation below is based on how the event calendar has repeated in past years, with the historical instances sourced from official RSI Comm-Links.'}
@@ -332,7 +332,7 @@ export default function NextFreeFlyPage() {
                       : 'Intergalactic Aerospace Expo (IAE) — late November'}
                   </h3>
                   <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-                    {iae2956 ? 'Confirmed' : 'Strong yearly pattern'}
+                    {iae2956 ? (iae2956Ended() ? 'Ended' : 'Confirmed') : 'Strong yearly pattern'}
                   </span>
                 </div>
                 {iae2956 ? (
@@ -375,18 +375,18 @@ export default function NextFreeFlyPage() {
               <div className="rounded-xl border border-white/10 bg-blackMid/60 p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="heading-display text-lg text-white">
-                    CitizenCon — not happening in 2026
+                    CitizenCon — not held in 2026
                   </h3>
                   <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted">
-                    Confirmed off
+                    Not held
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
                   <SourceLink href={SOURCES.citizenCon2026NotHeld}>
-                    CIG has said
+                    CIG said
                   </SourceLink>{' '}
-                  it will not hold CitizenCon in 2026 in any form &mdash; in-person,
-                  digital, or Direct. Even in 2025,{' '}
+                  it would not hold CitizenCon in 2026 in any form &mdash; in-person,
+                  digital, or Direct. In 2025,{' '}
                   <SourceLink href={SOURCES.citizenConDirect2955}>
                     CitizenCon Direct 2955
                   </SourceLink>{' '}
@@ -520,10 +520,10 @@ export default function NextFreeFlyPage() {
                 Foundation Festival 2026 breakdown →
               </Link>
               <Link href="/free-fly-schedule" className="btn-secondary">
-                2026 Free Fly schedule →
+                All 2026 Free Fly dates →
               </Link>
               <Link href="/iae-2956" className="btn-secondary">
-                IAE 2956 — what we know →
+                {iae2956Ended() ? 'IAE 2956 recap →' : 'IAE 2956 — what we know →'}
               </Link>
               <Link href="/is-star-citizen-free" className="btn-secondary">
                 Is Star Citizen free? →

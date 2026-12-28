@@ -6,7 +6,8 @@ import { Footer } from '@/components/Footer';
 import { PageSources } from '@/components/PageSources';
 import { EventHistoryTable } from '@/components/EventHistoryTable';
 import { PageBackdrop } from '@/components/PageBackdrop';
-import { FREE_FLY_HISTORY, eventDurationDays } from '@/data/events';
+import { FREE_FLY_HISTORY, FREE_FLY_STATUS_CHECKED, eventDurationDays, getEventStatus } from '@/data/events';
+import { formatMonthDayUTC } from '@/lib/format';
 
 // Hourly ISR: the server-rendered EventStatusBanner must flip when an event
 // starts or ends, not only on deploy.
@@ -47,6 +48,8 @@ export default function EventHistoryPage() {
     )
     .sort((a, b) => new Date(b.end).getTime() - new Date(a.end).getTime())[0];
 
+  const status = getEventStatus();
+
   // Windows with unpublished dates (Coramor 2956) add no days.
   const totalDays = FREE_FLY_HISTORY.reduce(
     (sum, ev) => sum + (eventDurationDays(ev) ?? 0),
@@ -66,31 +69,42 @@ export default function EventHistoryPage() {
             <h1 className="heading-display mt-4 text-[clamp(2rem,5vw,3.25rem)]">
               Free Fly Event History
             </h1>
-            {mostRecent && (
-              <p className="mt-5 text-lg font-bold text-white">
-                The most recent Star Citizen Free Fly was {mostRecent.name},
-                which ran {dateFmt.format(new Date(mostRecent.start))} to{' '}
-                {dateFmt.format(new Date(mostRecent.end))}.
-              </p>
-            )}
-            <p className="mt-5 text-lg text-white/90">
-              Free Fly is event-based, not always on. CIG schedules windows
-              several times a year. In 2026 there were five: Coramor in
+            {/* Direct answer: keep it to 40–50 words. */}
+            <p className="mt-5 text-lg text-white">
+              There were five Star Citizen Free Flys in 2026: Coramor in
               February, Captains of Industry in April, DefenseCon in May,
               Foundation Festival from late July, and the Intergalactic
               Aerospace Expo (IAE) in November.
+              {mostRecent && (
+                <>
+                  {' '}The most recent, {mostRecent.name}, ran{' '}
+                  {formatMonthDayUTC(new Date(mostRecent.start))} to{' '}
+                  {dateFmt.format(new Date(mostRecent.end))}.
+                </>
+              )}
             </p>
-            <p className="mt-4 text-muted">
-              A typical Free Fly lasts 10&ndash;14 days, and no purchase is
+            <p className="mt-4 text-white/90">
+              {status.state === 'INACTIVE' && 'Next Free Fly: Not Announced. '}
+              <Link href="/next-free-fly" className="text-accent underline-offset-2 hover:underline">
+                See the current Free Fly status
+              </Link>
+              .
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              Status checked against official RSI Comm-Links on{' '}
+              <time dateTime={FREE_FLY_STATUS_CHECKED}>
+                {dateFmt.format(new Date(`${FREE_FLY_STATUS_CHECKED}T12:00:00Z`))}
+              </time>
+              .
+            </p>
+            <p className="mt-6 text-muted">
+              Free Fly is event-based, not always on: CIG schedules windows
+              several times a year. A typical Free Fly lasts 10&ndash;14 days, and no purchase is
               needed &mdash; you create a free account, download the game, and
               fly. Every event below is verified against the official RSI
               Comm-Link announcement linked in its row, so you can check the
-              dates and ship lineups at the source. Wondering when the next
-              window opens? See our{' '}
-              <Link href="/next-free-fly" className="text-accent hover:text-white">
-                next Free Fly forecast
-              </Link>
-              , and if you&apos;re planning to jump in, the{' '}
+              dates and ship lineups at the source. If you&apos;re planning to
+              jump in, the{' '}
               <Link href="/event-guide" className="text-accent hover:text-white">
                 event guide
               </Link>{' '}
