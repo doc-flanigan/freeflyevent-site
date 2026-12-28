@@ -198,7 +198,7 @@ export const FREE_FLY_HISTORY: FreeFlyEvent[] = [
 /**
  * ISO date someone last checked the Free Fly status against official RSI
  * Comm-Links (every 2026 row confirmed against its comm-link on this date).
- * Shown as "Status checked" on /next-free-fly. Bump it only after a real check;
+ * Shown as "Status checked" on /next-free-fly and /event-history. Bump it only after a real check;
  * never set it from the render time.
  */
 // 2026-12-19: all 36 RSI Comm-Links after 21389 (IAE 2956) read live
@@ -317,7 +317,6 @@ export function getIae2956(): FreeFlyEvent | undefined {
   return FREE_FLY_HISTORY.find((ev) => ev.id === iaeIdForYear(2026));
 }
 
-/** True until this year's IAE has ended (or December arrives without one). */
 /** Official IAE 2956 FAQ — pinned Spectrum thread by CIG (Nov 10, 2026). */
 export const IAE_2956_FAQ_URL =
   'https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure/9212241';
@@ -341,10 +340,16 @@ export const IAE_2956_SCHEDULE: { dates: string; day: string; who: string }[] = 
   { dates: 'Nov 23–27', day: 'Day 11–15', who: 'Finale — last chance to try every IAE vehicle for free' },
 ];
 
+/**
+ * True while this calendar year's IAE is announced and has not ended. A year
+ * with no `iae-<year>` entry returns false: guessing "late November" from
+ * January would bring the IAE 2956 block back on the homepage and contradict
+ * the "Not Announced" status. IaeReadyBlock is written for IAE 2956, so update
+ * it before adding the next IAE entry.
+ */
 export function iaeStillAheadThisYear(now: Date = new Date()): boolean {
   const iae = FREE_FLY_HISTORY.find((ev) => ev.id === iaeIdForYear(now.getUTCFullYear()));
-  if (iae) return now < new Date(iae.end);
-  return now.getUTCMonth() <= 10; // Jan–Nov
+  return !!iae && now < new Date(iae.end);
 }
 
 /**

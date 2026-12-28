@@ -13,10 +13,9 @@ export function HelpNights() {
         <span className="eyebrow">Live on Discord</span>
         <h2 className="heading-display mt-3 text-2xl sm:text-3xl">New Player Help Nights</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Every Saturday through the IAE (Intergalactic Aerospace Expo) season, we host live voice
-          sessions on the Day One Citizen Discord. A helper walks you through your first launch,
-          your first quantum jump (fast travel between locations) and your first mission. Bring
-          your questions. No purchase needed.
+          We host live voice sessions for new players on the Day One Citizen Discord. A helper
+          walks you through your first launch, your first quantum jump (fast travel between
+          locations) and your first mission. Bring your questions. No purchase needed.
         </p>
 
         {upcoming.length > 0 ? (
