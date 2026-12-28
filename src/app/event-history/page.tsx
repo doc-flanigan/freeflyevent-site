@@ -85,11 +85,11 @@ export default function EventHistoryPage() {
             </p>
             <p className="mt-4 text-white/90">
               {status.state === 'INACTIVE' && 'Next Free Fly: Not Announced. '}
-              Check{' '}
+              See &ldquo;
               <Link href="/next-free-fly" className="text-accent underline-offset-2 hover:underline">
                 when is the next Free Fly
-              </Link>{' '}
-              for the current status.
+              </Link>
+              &rdquo; for the current status.
             </p>
             <p className="mt-2 text-sm text-muted">
               Status checked against official RSI Comm-Links on{' '}

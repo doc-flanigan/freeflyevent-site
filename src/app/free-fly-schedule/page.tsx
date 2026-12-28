@@ -136,11 +136,11 @@ export default function FreeFlySchedulePage() {
               </>
             )}
             CIG does not publish a fixed annual calendar — each window is announced
-            by official Comm-Link, usually one to two weeks ahead. Check{' '}
+            by official Comm-Link, usually one to two weeks ahead. See &ldquo;
             <Link href="/next-free-fly" className="text-accent underline-offset-2 hover:underline">
               when is the next Free Fly
-            </Link>{' '}
-            for the current status. In 2026 there
+            </Link>
+            &rdquo; for the current status. In 2026 there
             were <strong className="text-white">five windows</strong>, from{' '}
             <strong className="text-white">Coramor in February</strong> to the{' '}
             <strong className="text-white">IAE in November</strong>. Between
